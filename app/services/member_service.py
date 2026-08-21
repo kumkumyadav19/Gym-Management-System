@@ -1,7 +1,6 @@
 from datetime import date
 
 from app.database.connection import SessionLocal
-from app.database.models import Member
 from app.database.models import (
     Member,
     Membership,

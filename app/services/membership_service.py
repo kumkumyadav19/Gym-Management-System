@@ -9,6 +9,26 @@ from app.database.models import (
     MembershipPlan,
 )
 
+def get_member_memberships(member_id):
+    db = SessionLocal()
+
+    try:
+        return (
+            db.query(Membership)
+            .options(
+                joinedload(Membership.plan)
+            )
+            .filter(
+                Membership.member_id == member_id
+            )
+            .order_by(
+                Membership.start_date.desc()
+            )
+            .all()
+        )
+
+    finally:
+        db.close()
 
 def get_members():
     db = SessionLocal()
@@ -35,7 +55,6 @@ def get_membership_plans():
         )
     finally:
         db.close()
-
 
 def create_membership(member_id, plan_id, start_date):
     db = SessionLocal()

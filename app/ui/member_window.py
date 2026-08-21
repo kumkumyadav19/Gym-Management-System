@@ -17,7 +17,9 @@ from app.services.member_service import (
     get_members,
 )
 
-
+from app.ui.member_membership_window import (
+    MemberMembershipWindow,
+)
 class MemberWindow(QWidget):
 
     def __init__(self):
@@ -170,6 +172,10 @@ class MemberWindow(QWidget):
             QTableWidget.SelectRows
         )
 
+        self.table.cellDoubleClicked.connect(
+            self.open_membership_history
+        )
+
         main_layout.addWidget(self.table)
 
         self.setLayout(main_layout)
@@ -317,3 +323,39 @@ class MemberWindow(QWidget):
 
         self.search_input.clear()
         self.load_members()
+
+    def open_membership_history(self, row, column):
+
+        member_id_item = self.table.item(row, 0)
+
+        if member_id_item is None:
+            return
+
+        member_id = int(
+            member_id_item.text()
+        )
+
+        members = get_members()
+
+        member = next(
+            (
+                member
+                for member in members
+                if member.member_id == member_id
+            ),
+            None
+        )
+
+        if member is None:
+            QMessageBox.warning(
+                self,
+                "Member",
+                "Member not found."
+            )
+            return
+
+        self.membership_history_window = (
+            MemberMembershipWindow(member)
+        )
+
+        self.membership_history_window.show()

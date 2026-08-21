@@ -22,6 +22,9 @@ from app.services.membership_service import (
     get_all_memberships,
 )
 
+from app.ui.member_membership_window import (
+    MemberMembershipWindow,
+)
 
 class MembershipWindow(QWidget):
 
